@@ -16,7 +16,7 @@ FREE_CREDITS = 5
 
 # ===== WEBHOOK / RAILWAY CONFIG =====
 PORT = 8080
-RAILWAY_DOMAIN = "skillful-reflection-webhookurl.up.railway.app"
+RAILWAY_DOMAIN = "render-production-163a1fa3.up.railway.app"  # <-- REPLACE WITH YOUR RAILWAY DOMAIN
 WEBHOOK_PATH = "webhook"
 WEBHOOK_URL = f"https://{RAILWAY_DOMAIN}/{WEBHOOK_PATH}"
 # ====================================
@@ -149,7 +149,9 @@ async def number_lookup(update, context, phone):
                 "type": "mobile",
                 "term": phone
             },
-            timeout=60
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=60,
+            allow_redirects=True
         )
 
         raw = r.text.strip()
@@ -174,8 +176,8 @@ async def number_lookup(update, context, phone):
             asyncio.create_task(schedule_delete(context, msg.chat_id, msg.message_id))
             asyncio.create_task(schedule_delete(context, update.message.chat_id, update.message.message_id))
 
-    except:
-        await msg.edit_text("API error")
+    except Exception as e:
+        await msg.edit_text(f"API error: {type(e).__name__}: {e}")
 
 
 async def num(update: Update, context: ContextTypes.DEFAULT_TYPE):
