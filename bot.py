@@ -149,9 +149,11 @@ async def number_lookup(update, context, phone):
                 "type": "mobile",
                 "term": phone
             },
-            headers={"User-Agent": "Mozilla/5.0"},
-            timeout=60,
-            allow_redirects=True
+            headers={
+                "User-Agent": "curl/8.5.0",
+                "Accept": "*/*"
+            },
+            timeout=60
         )
 
         raw = r.text.strip()
