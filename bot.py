@@ -2,12 +2,11 @@ import requests
 import json
 import io
 import asyncio
-import os
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, ContextTypes, filters
 
 # ===== CONFIG =====
-TOKEN = os.environ.get("TOKEN", "9084266926:AAFsLCsso8KHeZzubSrYMwLbQcPB_n278JM")
+TOKEN = "9084266926:AAFsLCsso8KHeZzubSrYMwLbQcPB_n278JM"
 
 NUM_API_URL = "http://uersxinfo.in/api"
 NUM_API_KEY = "freeapidemo"
@@ -16,14 +15,10 @@ FREE_CREDITS = 5
 # ==================
 
 # ===== WEBHOOK / RAILWAY CONFIG =====
-PORT = int(os.environ.get("PORT", 8080))
-RAILWAY_DOMAIN = os.environ.get("RAILWAY_PUBLIC_DOMAIN", "")
+PORT = 8080
+RAILWAY_DOMAIN = "your-app-name.up.railway.app"
 WEBHOOK_PATH = "webhook"
-
-if RAILWAY_DOMAIN:
-    WEBHOOK_URL = f"https://{RAILWAY_DOMAIN}/{WEBHOOK_PATH}"
-else:
-    WEBHOOK_URL = os.environ.get("WEBHOOK_URL", "")
+WEBHOOK_URL = f"https://{RAILWAY_DOMAIN}/{WEBHOOK_PATH}"
 # ====================================
 
 USER_CREDITS = {}
@@ -207,12 +202,6 @@ async def auto_number(update: Update, context: ContextTypes.DEFAULT_TYPE):
 # ---------- Run ----------
 
 def main():
-
-    if not WEBHOOK_URL:
-        raise RuntimeError(
-            "WEBHOOK_URL not set. On Railway, set RAILWAY_PUBLIC_DOMAIN "
-            "(auto-provided) or manually set WEBHOOK_URL."
-        )
 
     app = ApplicationBuilder().token(TOKEN).build()
 
