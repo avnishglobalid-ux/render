@@ -16,7 +16,7 @@ FREE_CREDITS = 5
 
 # ===== WEBHOOK / RAILWAY CONFIG =====
 PORT = 8080
-RAILWAY_DOMAIN = "your-app-name.up.railway.app"
+RAILWAY_DOMAIN = "skillful-reflection-webhookurl.up.railway.app"
 WEBHOOK_PATH = "webhook"
 WEBHOOK_URL = f"https://{RAILWAY_DOMAIN}/{WEBHOOK_PATH}"
 # ====================================
