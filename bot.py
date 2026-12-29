@@ -11,7 +11,7 @@ from telegram import (
     InlineKeyboardMarkup,
     ReplyKeyboardMarkup,
     KeyboardButton,
-    KeyboardButtonRequestUser,
+    KeyboardButtonRequestUsers,
 )
 from telegram.ext import (
     ApplicationBuilder,
@@ -61,14 +61,12 @@ BRAND_REPLACEMENTS = {
 def apply_branding(text: str) -> str:
     if not text:
         return text
-    # Force the developer field to always be "zerotracexyz" regardless of API value
     text = re.sub(
         r'("developer"\s*:\s*")[^"]*(")',
         r'\1zerotracexyz\2',
         text,
         flags=re.IGNORECASE,
     )
-    # Replace known substring variants
     for old, new in BRAND_REPLACEMENTS.items():
         text = re.sub(re.escape(old), new, text, flags=re.IGNORECASE)
     return text
@@ -102,7 +100,10 @@ FIELDS_TO_REMOVE = {
 MAIN_KEYBOARD = ReplyKeyboardMarkup(
     [
         [KeyboardButton("📱 Number Info"), KeyboardButton("👤 TelegramUser Info")],
-        [KeyboardButton("🆔 Get User ID", request_user=KeyboardButtonRequestUser(request_id=1))],
+        [KeyboardButton(
+            "🆔 Get User ID",
+            request_users=KeyboardButtonRequestUsers(request_id=1),
+        )],
     ],
     resize_keyboard=True,
     one_time_keyboard=False,
